@@ -201,14 +201,13 @@ app.use((req: Request, res: Response, next: NextFunction) => {
   res.setHeader('Permissions-Policy', 
     'camera=(), microphone=(), geolocation=(), payment=()');
   
-  // Content Security Policy - organized and explicit permissive implementation
-  // Designed to NOT block existing functionality while providing a base for future tightening
-  // Note: 'unsafe-inline' and 'unsafe-eval' are allowed to ensure React/Vite and inline scripts work
-  // Future improvement: tighten CSP by removing unsafe-inline once all scripts are externalized
+  // Content Security Policy - explicit permissive implementation
+  // 'unsafe-inline' and 'unsafe-eval' have been removed; add nonce-based directives
+  // when all inline scripts are externalized.
   res.setHeader('Content-Security-Policy',
     "default-src 'self'; " +
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; " +
-    "style-src 'self' 'unsafe-inline' https:; " +
+    "script-src 'self' https:; " +
+    "style-src 'self' https:; " +
     "img-src 'self' data: blob: https:; " +
     "connect-src 'self' https:; " +
     "font-src 'self' data: https:; " +
@@ -217,6 +216,13 @@ app.use((req: Request, res: Response, next: NextFunction) => {
     "frame-ancestors 'self'; " +
     "object-src 'none'; " +
     "base-uri 'self';"
+  );
+  
+  // HTTP Strict Transport Security (HSTS) – forces HTTPS for the next year,
+  // also tells browsers to apply it to all sub‑domains and to add the site
+  // to the preload list if desired.
+  res.setHeader('Strict-Transport-Security',
+    'max-age=31536000; includeSubDomains; preload'
   );
   
   next();

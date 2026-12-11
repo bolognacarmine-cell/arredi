@@ -1,0 +1,9 @@
+# security.txt version TXT
+# See https://www.w3.org/2017/nfvoc/spec
+
+# Contact
+contact: https://www.farcomarredi.it/contact
+
+# Optional
+policy: https://www.farcomarredi.it/security-practice
+expires: 2025-12-31T23:59:59Z
